@@ -1,0 +1,127 @@
+{
+  "info": {
+    "_postman_id": "4a7b5c82-9988-466d-9b1b-26b646c0cb1f",
+    "name": "Agentic Fraud Detection System Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/health",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Transaction - ALLOW",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"txn_allow_01\",\n  \"user_id\": \"usr_alpha\",\n  \"amount\": 100.0,\n  \"avg_amount\": 100.0,\n  \"location\": \"New York\",\n  \"last_location\": \"New York\",\n  \"history\": [\"txn_1\"]\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/analyze",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analyze"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Transaction - OTP Required",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"txn_otp_02\",\n  \"user_id\": \"usr_alpha\",\n  \"amount\": 5000.0,\n  \"avg_amount\": 100.0,\n  \"location\": \"London\",\n  \"last_location\": \"New York\",\n  \"history\": [\"txn_1\", \"txn_2\"]\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/analyze",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analyze"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Transaction - BLOCK",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"txn_block_03\",\n  \"user_id\": \"usr_alpha\",\n  \"amount\": 9500.0,\n  \"avg_amount\": 100.0,\n  \"location\": \"London\",\n  \"last_location\": \"New York\",\n  \"history\": [\n    \"txn_1\", \"txn_2\", \"txn_3\", \"txn_4\", \"txn_5\",\n    \"txn_6\", \"txn_7\", \"txn_8\", \"txn_9\", \"txn_10\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/analyze",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "analyze"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
